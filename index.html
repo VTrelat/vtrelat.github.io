@@ -227,7 +227,7 @@ layout: null
         tags    — list: conference | preprint | lean | isabelle
         pdf     — optional path or URL
         doi     — optional DOI string (e.g. 10.1007/978-3-031-…)
-        url     — optional external link (e.g. AFP entry)
+        url     — optional paper page the title links to (e.g. arXiv, AFP entry); title falls back to pdf
         award   — optional award label
     -->
     <section class="section" id="publications">
@@ -264,11 +264,11 @@ layout: null
           <article class="pub" data-tags="{{ tag_str }}">
             <div class="pub__bar"></div>
             <h3 class="pub__title">
-              {% if pub.pdf %}
+              {% if pub.url %}
+              <a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>
+              {% elsif pub.pdf %}
               <a href="{{ pub.pdf }}" {% unless pub.pdf contains 'http' %} download{% endunless %} target="_blank"
                 rel="noopener">{{ pub.title }}</a>
-              {% elsif pub.url %}
-              <a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>
               {% else %}
               {{ pub.title }}
               {% endif %}

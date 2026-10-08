@@ -7,7 +7,8 @@
 #   tags     (required) — list from: conference, preprint, lean, isabelle
 #   pdf      (optional) — relative path (./papers/…) or absolute URL
 #   doi      (optional) — DOI string only, e.g. 10.1007/978-3-031-…
-#   url      (optional) — fallback link when no pdf/doi (e.g. AFP entry)
+#   url      (optional) — paper page the title links to (e.g. arXiv, AFP entry);
+#                           the title falls back to pdf when absent
 #   award    (optional) — short award label, e.g. "🏆 Best Paper"
 # ──────────────────────────────────────────────────────────────────────────────
 
@@ -22,13 +23,15 @@
   authors: "Ghilain Bergeron, Vincent Trélat"
   venue: "Preprint, 2026"
   tags: [preprint, lean]
-  pdf: ./papers/barrel.pdf
+  url: "https://arxiv.org/abs/2606.20121"
+  pdf: "https://arxiv.org/pdf/2606.20121"
 
 - title: "ZFLean: a framework for set-level mathematics in Lean"
   authors: "Vincent Trélat"
   venue: "Preprint, 2026"
   tags: [preprint, lean]
-  pdf: ./papers/zflean.pdf
+  url: "https://arxiv.org/abs/2604.24195"
+  pdf: "https://arxiv.org/pdf/2604.24195"
   doi: 10.48550/arXiv.2604.24195
 
 - title: "Brewing the Soundness of BEer"
@@ -41,6 +44,7 @@
   authors: "Vincent Trélat"
   venue: "ABZ 2025"
   tags: [conference]
+  url: "https://link.springer.com/chapter/10.1007/978-3-031-94533-5_4"
   pdf: ./papers/abz25.pdf
   award: "🏆 Best Paper"
   doi: 10.1007/978-3-031-94533-5_4
@@ -56,9 +60,11 @@
   venue: "Archive of Formal Proofs, 2024"
   tags: [isabelle]
   url: "https://www.isa-afp.org/entries/Substitutions_Lambda_Free.html"
+  pdf: "https://isa-afp.org/browser_info/current/AFP/Substitutions_Lambda_Free/document.pdf"
 
 - title: "Correctness of a Set-based Algorithm for Computing Strongly Connected Components of a Graph"
   authors: "Stephan Merz, Vincent Trélat"
   venue: "Archive of Formal Proofs, 2022"
   tags: [isabelle]
   url: "https://www.isa-afp.org/entries/SCC_Bloemen_Sequential.html"
+  pdf: "https://isa-afp.org/browser_info/current/AFP/SCC_Bloemen_Sequential/document.pdf"
