@@ -103,6 +103,8 @@ const setupTagFilters = (filterSelector, itemSelector) => {
       const show = !active.length || tags.some(t => active.includes(t));
       item.classList.toggle('is-hidden', !show);
     });
+
+    document.dispatchEvent(new CustomEvent('tagfilterchange', { detail: { selector: filterSelector, active } }));
   };
 
   buttons.forEach(btn => {
@@ -119,40 +121,54 @@ const setupTagFilters = (filterSelector, itemSelector) => {
 setupTagFilters('.pub-filter',    '.pub');
 setupTagFilters('.talks__filter', '.talk');
 
-/* ==================== PUBLICATIONS: VIEW TOGGLE (cards / list) ==================== */
+/* ==================== PUBLICATIONS: VIEW TOGGLE (cards / list / deck) ==================== */
 const pubView        = document.getElementById('pub-view');
+const pubDeck        = document.getElementById('pub-deck');
 const pubScrollNav   = document.getElementById('pub-scroll-nav');
 const viewToggleBtns = document.querySelectorAll('#pub-view-toggle .view-toggle__btn');
+let currentPubView   = 'deck';
 
 const setView = view => {
   if (!pubView) return;
+  currentPubView = view;
   pubView.classList.toggle('pub-view--cards', view === 'cards');
   pubView.classList.toggle('pub-view--list',  view === 'list');
-  if (pubScrollNav) pubScrollNav.style.display = view === 'cards' ? '' : 'none';
+  pubView.hidden = view === 'deck';
+  if (pubDeck) pubDeck.hidden = view !== 'deck';
+  if (pubScrollNav) {
+    pubScrollNav.style.display = view === 'list' ? 'none' : '';
+    pubScrollNav.classList.toggle('pub-scroll-nav--deck', view === 'deck');
+  }
+  if (view === 'deck') window.pubDeck?.show(); else window.pubDeck?.hide();
 
   viewToggleBtns.forEach(btn => {
     const isActive = btn.dataset.view === view;
     btn.classList.toggle('active', isActive);
     btn.setAttribute('aria-pressed', isActive);
   });
-
-  try { localStorage.setItem('pub-view', view); } catch (_) {}
 };
 
+// Only an explicit click is remembered, so the default (deck) applies until the
+// visitor picks another view. The old 'pub-view' key was written on every load,
+// so it is ignored.
 viewToggleBtns.forEach(btn =>
-  btn.addEventListener('click', () => setView(btn.dataset.view))
+  btn.addEventListener('click', () => {
+    setView(btn.dataset.view);
+    try { localStorage.setItem('pub-view-choice', btn.dataset.view); } catch (_) {}
+  })
 );
 
 // Restore saved view preference
 let savedView = null;
-try { savedView = localStorage.getItem('pub-view'); } catch (_) {}
-setView(savedView === 'list' ? 'list' : 'cards');
+try { savedView = localStorage.getItem('pub-view-choice'); } catch (_) {}
+setView(['cards', 'list', 'deck'].includes(savedView) ? savedView : 'deck');
 
 /* ==================== PUBLICATIONS: SCROLL NAV ARROWS ==================== */
 const pubPrev = document.getElementById('pub-prev');
 const pubNext = document.getElementById('pub-next');
 
 const scrollByCard = dir => {
+  if (currentPubView === 'deck') return window.pubDeck?.step(dir);
   if (!pubView) return;
   const card = pubView.querySelector('.pub:not(.is-hidden)');
   if (!card) return;

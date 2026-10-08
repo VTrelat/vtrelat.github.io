@@ -25,6 +25,7 @@ layout: null
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;600;700&display=swap" />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/pub-deck.css" />
   <!-- News spotlight hover effect (disabled; uncomment here and the script below to re-enable) -->
   <!-- <link rel="stylesheet" href="assets/css/news-spotlight.css" /> -->
 
@@ -244,6 +245,9 @@ layout: null
             <button class="view-toggle__btn" data-view="list" aria-pressed="false">
               <i class="uil uil-list-ul" aria-hidden="true"></i> List
             </button>
+            <button class="view-toggle__btn" data-view="deck" aria-pressed="false">
+              <i class="uil uil-layer-group" aria-hidden="true"></i> Deck
+            </button>
           </div>
         </div>
 
@@ -297,10 +301,19 @@ layout: null
 
         </div><!-- /pub-view -->
 
+        <!-- Deck view: built by assets/js/pub-deck.js from the JSON below -->
+        <div class="pub-deck" id="pub-deck" hidden>
+          <div class="pub-deck__desc" aria-live="polite"></div>
+          <div class="pub-deck__fan" role="listbox" tabindex="0" aria-label="Publications deck"></div>
+        </div>
+        <script type="application/json" id="pub-deck-data">{{ site.data.publications | jsonify }}</script>
+        <script type="application/json" id="pub-deck-thumbs">{{ site.data.paper_thumbs | jsonify }}</script>
+
         <div class="pub-scroll-nav" id="pub-scroll-nav" aria-hidden="true">
           <button class="pub-scroll-btn" id="pub-prev" aria-label="Previous publication">
             <i class="uil uil-angle-left" aria-hidden="true"></i>
           </button>
+          <div class="pub-deck-track" aria-hidden="true"><div class="pub-deck-track__thumb"></div></div>
           <button class="pub-scroll-btn" id="pub-next" aria-label="Next publication">
             <i class="uil uil-angle-right" aria-hidden="true"></i>
           </button>
@@ -590,6 +603,7 @@ layout: null
     <i class="uil uil-arrow-up scrollup__icon" aria-hidden="true"></i>
   </a>
 
+  <script src="assets/js/pub-deck.js"></script>
   <script src="assets/js/main.js"></script>
   <!-- <script src="assets/js/news-spotlight.js"></script> -->
 </body>
