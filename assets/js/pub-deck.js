@@ -42,7 +42,8 @@
   const tagsHTML = p => p.tags.map(t => `<span class="pub-tag pub-tag--${esc(t)}">${esc(cap(t))}</span>`).join('');
   const linksHTML = p =>
     (p.pdf ? `<a href="${esc(p.pdf)}"${isLocal(p.pdf) ? ' download' : ''} target="_blank" rel="noopener" class="pub__link pub__link--pdf"><i class="uil uil-file-alt" aria-hidden="true"></i> PDF</a>` : '') +
-    (p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener" class="pub__link pub__link--doi"><i class="uil uil-link" aria-hidden="true"></i> DOI</a>` : '');
+    (p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener" class="pub__link pub__link--doi"><i class="uil uil-link" aria-hidden="true"></i> DOI</a>` : '') +
+    (p.bibtex ? `<a href="${esc(p.bibtex)}" download aria-label="Cite ${esc(p.title)}" class="pub__link pub__link--cite"><i class="uil uil-code" aria-hidden="true"></i> Cite</a>` : '');
   const venueHTML = p => `<p class="pub-deck__venue"><span>${esc(p.venue)}</span>${p.award ? `<span class="pub-deck__award">${esc(p.award)}</span>` : ''}</p>`;
 
   /* ---------- build DOM ---------- */

@@ -9,6 +9,7 @@
 #   doi      (optional) — DOI string only, e.g. 10.1007/978-3-031-…
 #   url      (optional) — paper page the title links to (e.g. arXiv, AFP entry);
 #                           the title falls back to pdf when absent
+#   bibtex   (required) — BibTeX citation file downloaded by the Cite button
 #   award    (optional) — short award label, e.g. "🏆 Best Paper"
 #   abstract (optional) — shown on the back of the card in the Deck view
 # ──────────────────────────────────────────────────────────────────────────────
@@ -17,8 +18,9 @@
   authors: "Ghilain Bergeron, Vincent Trélat"
   venue: "AFADL 2026"
   tags: [conference, lean]
+  url: "https://hal.science/hal-05774554"
   pdf: ./papers/afadl26.pdf
-  doi: 10.48550/arXiv.2606.20121
+  bibtex: ./papers/afadl26.bib
   abstract: "BARReL est une bibliothèque Lean 4 qui fait le lien entre Atelier B, un outil industriel pour la méthode B, et l’assistant à la preuve Lean, en permettant aux utilisateurs de mener leurs développements formels en B — du raffinement des machines jusqu’à l’implémentation — de manière interactive dans Lean, tout en conservant la syntaxe standard de B. Les opérateurs partiels de B sont encodés soigneusement en générant des conditions explicites de bonne définition, en tirant parti des types dépendants de Lean pour imposer, par construction, une discipline de bonne définition. Autrement dit, les obligations de preuve et les étapes de preuve ne peuvent pas reposer implicitement sur des objets mal typés ou mal définis. BARReL propose aussi une automatisation de base pour tenter de décharger automatiquement de telles conditions de bonne définition."
 
 - title: "BARReL: A Modern Backend for Atelier B in Lean"
@@ -27,15 +29,17 @@
   tags: [preprint, lean]
   url: "https://arxiv.org/abs/2606.20121"
   pdf: "https://arxiv.org/pdf/2606.20121"
-  abstract: "BARReL is a Lean 4 library bridging Atelier B, an industrial tool for the B method, and the Lean proof assistant by enabling users to conduct their formal B developments — up to machine refinement and implementation — interactively inside Lean, while retaining standard B syntax. B partial operators are carefully encoded by generating explicit well-definedness conditions, leveraging Lean's dependent types to enforce a well-definedness discipline by construction. That is, proof obligations and proof steps cannot silently rely on ill-typed or ill-defined instantiations. BARReL also features basic automation to try to discharge such well-definedness conditions automatically. The implementation is written entirely using Lean meta-programming and is designed to be modular: extending the supported B fragment typically requires only adding new syntax and encoding clauses. We illustrate the approach on a small but representative case study, and argue that BARReL can act as a stepping stone towards a strongly reliable Atelier B toolchain grounded in the Lean proof assistant."
+  bibtex: ./papers/barrel-preprint.bib
+  abstract: "BARReL is a Lean 4 library bridging Atelier B, an industrial tool for the B method, and the Lean proof assistant by enabling users to conduct their formal B developments — up to machine refinement and implementation — interactively inside Lean, while retaining standard B syntax. B partial operators are encoded with explicit well-definedness conditions, using Lean's dependent types to enforce a well-definedness discipline by construction. That is, proof obligations and proof steps cannot silently rely on ill-typed or ill-defined instantiations. BARReL also provides basic automation for discharging these conditions. The implementation is written entirely using Lean metaprogramming and is designed to be modular: extending the supported B fragment typically requires only adding new syntax and encoding clauses. We compare the resulting workflow with Atelier B on a B refinement development and examine the checks required during interactive proof through two examples."
 
 - title: "ZFLean: a framework for set-level mathematics in Lean"
-  authors: "Vincent Trélat"
+  authors: "Vincent Trélat, Matteo Pouillat"
   venue: "Preprint, 2026"
   tags: [preprint, lean]
   url: "https://arxiv.org/abs/2604.24195"
   pdf: "https://arxiv.org/pdf/2604.24195"
   doi: 10.48550/arXiv.2604.24195
+  bibtex: ./papers/zflean.bib
   abstract: "We present ZFLean, a Lean 4 library for doing core mathematics inside a model of ZFC with the ergonomics expected of typed Mathlib developments. Building on Mathlib's ZFC model, we contribute a relational calculus for sets with rewriting hints and small predictable tactics, canonical set-theoretic constructions — Booleans, naturals, integers, sums/option — and bridges between ZFC objects and Lean's native types enabling mixed set-level/typed proofs. The layer reduces boilerplate for extensional reasoning while remaining compatible with vanilla Mathlib. We discuss library organization and usage patterns that lower the friction of set-theoretic formalization in a dependently typed assistant. We demonstrate typical use of the framework with a case study exercising our constructions and relational calculus through a proof of an isomorphism theorem on curried functions."
 
 - title: "Brewing the Soundness of BEer"
@@ -43,6 +47,7 @@
   venue: "iFM 2025"
   tags: [conference, lean]
   pdf: ./papers/ifm25.pdf
+  bibtex: ./papers/ifm25.bib
 
 - title: "Safely Encoding B Proof Obligations in SMT-LIB"
   authors: "Vincent Trélat"
@@ -52,6 +57,7 @@
   pdf: ./papers/abz25.pdf
   award: "🏆 Best Paper"
   doi: 10.1007/978-3-031-94533-5_4
+  bibtex: ./papers/abz25.bib
   abstract: "This paper presents a sound encoding of B proof obligations in SMT-LIB 2.7, leveraging the recent extensions of SMT-LIB to higher-order logic. Our encoding improves upon previous approaches by eliminating uninterpreted membership predicates and by avoiding the complexity of encoding functions as relations. Through SMT-LIB’s support for higher-order constructs, we achieve a more natural representation of B’s set theory, while ensuring soundness of the translation. Preliminary experimental results are promising and indicate that our encoding allows certain proof obligations that previously failed to be discharged."
 
 - title: "Amélioration des raisonneurs du langage B avec des techniques SMT"
@@ -59,6 +65,7 @@
   venue: "AFADL 2024"
   tags: [conference]
   pdf: ./papers/afadl24.pdf
+  bibtex: ./papers/afadl24.bib
   abstract: "Les récents progrès en déduction automatisée ont permis l’extension des techniques de déduction au premier ordre à la logique d’ordre supérieur (HOL). L’objectif principal de ma thèse est de rendre ces avancées disponibles pour la méthode B, augmentant ainsi de manière significative le degré d’automatisation des preuves."
 
 - title: "Substitutions for λ-free higher-order terms"
@@ -67,6 +74,7 @@
   tags: [isabelle]
   url: "https://www.isa-afp.org/entries/Substitutions_Lambda_Free.html"
   pdf: "https://isa-afp.org/browser_info/current/AFP/Substitutions_Lambda_Free/document.pdf"
+  bibtex: ./papers/substitutions-lambda-free.bib
   abstract: "This theory provides a formalization of substitutions on λ-free higher-order terms, establishing a structured framework with the expected algebraic properties. It introduces a type construction for the rigorous definition and manipulation of substitutions. The main theorem of this theory proves the existence of fixed-point substitutions under acyclicity, a theorem that is too often regarded as trivial in the literature."
 
 - title: "Correctness of a Set-based Algorithm for Computing Strongly Connected Components of a Graph"
@@ -75,4 +83,5 @@
   tags: [isabelle]
   url: "https://www.isa-afp.org/entries/SCC_Bloemen_Sequential.html"
   pdf: "https://isa-afp.org/browser_info/current/AFP/SCC_Bloemen_Sequential/document.pdf"
+  bibtex: ./papers/scc-bloemen-sequential.bib
   abstract: "We prove the correctness of a sequential algorithm for computing maximal strongly connected components (SCCs) of a graph due to Vincent Bloemen."

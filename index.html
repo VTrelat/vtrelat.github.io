@@ -205,7 +205,7 @@ layout: null
               I mostly work with
               <a href="https://leanprover.github.io/" target="_blank" rel="noopener">Lean</a>,
               a fantastic programming language and theorem prover.
-              I will soon be leaving VeriDis to join
+              I recently joined
               <a href="https://www.mpi-sws.org/~joel/" target="_blank" rel="noopener">Joël Ouaknine</a>'s
               FAV group (Foundations of Algorithmic Verification) at the
               <a href="https://www.mpi-sws.org" target="_blank" rel="noopener">Max Planck Institute
@@ -229,6 +229,7 @@ layout: null
         pdf     — optional path or URL
         doi     — optional DOI string (e.g. 10.1007/978-3-031-…)
         url     — optional paper page the title links to (e.g. arXiv, AFP entry); title falls back to pdf
+        bibtex  — BibTeX citation file downloaded by the Cite button
         award   — optional award label
     -->
     <section class="section" id="publications">
@@ -284,7 +285,7 @@ layout: null
               {% for tag in pub.tags %}<span class="pub-tag pub-tag--{{ tag }}">{{ tag | capitalize }}</span>{% endfor
               %}
             </div>
-            {% if pub.pdf or pub.doi %}
+            {% if pub.pdf or pub.doi or pub.bibtex %}
             <div class="pub__links">
               {% if pub.pdf %}<a href="{{ pub.pdf }}" {% unless pub.pdf contains 'http' %} download{% endunless %}
                 target="_blank" rel="noopener" class="pub__link pub__link--pdf">
@@ -293,6 +294,10 @@ layout: null
               {% if pub.doi %}<a href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener"
                 class="pub__link pub__link--doi">
                 <i class="uil uil-link" aria-hidden="true"></i> DOI
+              </a>{% endif %}
+              {% if pub.bibtex %}<a href="{{ pub.bibtex }}" download
+                aria-label="Cite {{ pub.title | escape }}" class="pub__link pub__link--cite">
+                <i class="uil uil-code" aria-hidden="true"></i> Cite
               </a>{% endif %}
             </div>
             {% endif %}
@@ -486,7 +491,7 @@ layout: null
           </div>
           <div class="qual__item qual__item--left">
             <div class="qual__info">
-              <h3 class="qual__title">Ph.D. at Inria</h3>
+              <h3 class="qual__title">Ph.D. candidate at Inria</h3>
               <p class="qual__sub">LORIA, Nancy, France</p>
               <p class="qual__date"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 2023–2026</p>
             </div>
@@ -569,20 +574,26 @@ layout: null
         <h2 class="section__title">Contact</h2>
         <p class="section__subtitle">Get in touch</p>
         <div class="contact__grid">
-          <div class="contact__item">
+          <div class="contact__item contact__item--location">
             <i class="uil uil-map-marker contact__icon" aria-hidden="true"></i>
             <div>
-              <p class="contact__label">Location</p>
+              <p class="contact__label">Saarbrücken</p>
+              <p class="contact__value">Office 531<br />Max Planck Institute for Software Systems<br />Campus E1 5<br />66123 Saarbrücken, Germany</p>
+            </div>
+          </div>
+          <div class="contact__item contact__item--location">
+            <i class="uil uil-map-marker contact__icon" aria-hidden="true"></i>
+            <div>
+              <p class="contact__label">Nancy</p>
               <p class="contact__value">Office B206, Loria<br />Centre Inria de l'Université de Lorraine<br />Nancy, France</p>
             </div>
           </div>
-          <div class="contact__item">
+          <div class="contact__item contact__item--email">
             <i class="uil uil-envelope contact__icon" aria-hidden="true"></i>
             <div>
               <p class="contact__label">Email</p>
+              <a href="mailto:vitrelat@mpi-sws.org" class="contact__value contact__email">vitrelat@mpi-sws.org</a>
               <a href="mailto:vincent.trelat@inria.fr" class="contact__value contact__email">vincent.trelat@inria.fr</a>
-              <a href="mailto:vincent.trelat@depinfonancy.net"
-                class="contact__value contact__email">vincent.trelat@depinfonancy.net</a>
             </div>
           </div>
         </div>

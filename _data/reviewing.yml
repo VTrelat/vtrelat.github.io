@@ -6,6 +6,10 @@
 #   url   (optional) — conference/journal website
 # ──────────────────────────────────────────────────────────────────────────────
 
+- name: "iFS"
+  years: [2027]
+  url: "https://etaps.org/2027/conferences/ifs/"
+
 - name: "SCICO"
   years: [2026]
   url: "https://www.sciencedirect.com/journal/science-of-computer-programming"
