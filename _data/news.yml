@@ -3,8 +3,19 @@
 # Each entry:
 #   date (required) — ISO format "YYYY-MM-DD", used for sorting + the "Upcoming" badge
 #   text (required) — short announcement
+#   location (optional) — place, shown below the text in a smaller font
 #   url  (optional) — link to more detail
 # ──────────────────────────────────────────────────────────────────────────────
 
+- date: "2026-12-01"
+  text: "Invited talk at the BLaSST workshop."
+  location: "Mines Paris"
+
+- date: "2026-12-07"
+  text: "On research in the age of AI: lessons from practice."
+  location: "Inria Nancy (LORIA)"
+
 - date: "2026-11-10"
-  text: "PhD defense at Inria Nancy."
+  text: "Successfully defended my PhD thesis!"
+  location: "Inria Nancy (LORIA)"
+  url: "https://github.com/VTrelat/phd-thesis"

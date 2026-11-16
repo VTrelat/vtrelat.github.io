@@ -10,13 +10,13 @@ layout: null
   <meta property="og:site_name" content="Vincent Trélat" />
   <meta property="og:title" content="Vincent Trélat" />
   <meta property="og:description"
-    content="Ph.D. student in the VeriDis and CARMA teams at the Centre Inria de l'Université de Lorraine, Loria, Nancy, France. Logic, formal methods, theorem proving, set theory, automated reasoning." />
+    content="Postdoctoral researcher in the FAV group at the Max Planck Institute for Software Systems (MPI-SWS), Saarbrücken, Germany. Logic, formal methods, theorem proving, set theory, automated reasoning." />
   <meta property="og:url" content="https://vtrelat.github.io/" />
   <meta property="og:image" content="https://vtrelat.github.io/assets/img/profile.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vincent Trélat</title>
   <meta name="description"
-    content="Vincent Trélat — Ph.D. student in the VeriDis and CARMA teams at the Centre Inria de l'Université de Lorraine, Loria, Nancy, France. Research interests: logic, formal methods, theorem proving, set theory, automated reasoning." />
+    content="Dr. Vincent Trélat — Postdoctoral researcher in the FAV group at the Max Planck Institute for Software Systems (MPI-SWS), Saarbrücken, Germany. Research interests: logic, formal methods, theorem proving, set theory, automated reasoning." />
   <link rel="canonical" href="https://vtrelat.github.io/" />
 
   <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" />
@@ -77,7 +77,7 @@ layout: null
       <div class="home__container container">
         <div class="home__text">
           <h1 class="home__name">Vincent Trélat</h1>
-          <p class="home__role">Ph.D. student · Centre Inria de l'Université de Lorraine, Loria · VeriDis &amp; CARMA</p>
+          <p class="home__role">Postdoctoral researcher · Max Planck Institute for Software Systems · FAV</p>
           <p class="home__bio">
             My main research interests are logic, formal methods, interactive theorem proving,
             set theory and automated reasoning. I make Lean proofs for a living.
@@ -132,6 +132,7 @@ layout: null
       To add a news item: add an entry to _data/news.yml (any order — auto-sorted newest first)
         date — ISO "YYYY-MM-DD", drives sorting + the "Upcoming" badge
         text — short announcement
+        location — optional place, shown below the text
         url  — optional link to more detail
     -->
     <section class="section" id="news">
@@ -143,12 +144,16 @@ layout: null
         <ul class="news__list">
           {% for item in news_sorted %}
           <li class="news__item">
-            <span class="news__date">{{ item.date | date: "%b %-d, %Y" }}</span>
+            <span class="news__date">
+              {{ item.date | date: "%b %-d, %Y" }}
+              {% if item.date > today %}<span class="news__badge">Upcoming</span>{% endif %}
+            </span>
             <span class="news__text">
               {{ item.text }}
-              {% if item.date > today %}<span class="news__badge">Upcoming</span>{% endif %}
               {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener" class="news__link">
                 <i class="uil uil-external-link-alt" aria-hidden="true"></i></a>{% endif %}
+              {% if item.location %}<span class="news__location">
+                <i class="uil uil-map-marker" aria-hidden="true"></i> {{ item.location }}</span>{% endif %}
             </span>
           </li>
           {% endfor %}
@@ -194,14 +199,14 @@ layout: null
               at the very end of my master's degree.
             </p>
             <p class="about__para">
-              From 2023, I've been working as a PhD student at the
+              From 2023 to 2026, I was a PhD student at the
               <a href="https://www.inria.fr/en/inria-centre-universite-lorraine" target="_blank" rel="noopener">Centre
               Inria de l'Université de Lorraine</a> (Loria, Nancy, France), in the
               <a href="https://team.inria.fr/veridis/" target="_blank" rel="noopener">VeriDis</a>
-              team, and I am also a member of the Inria associate team
+              team, and a member of the Inria associate team
               <a href="https://team.inria.fr/carma/team-members/" target="_blank" rel="noopener">CARMA</a>.
-              My work focuses on improving the automation of the B method and articulates
-              techniques from set theory and automated reasoning.
+              My thesis focused on improving the automation of the B method and articulated
+              techniques from set theory and automated reasoning; I defended it in November 2026.
               I mostly work with
               <a href="https://leanprover.github.io/" target="_blank" rel="noopener">Lean</a>,
               a fantastic programming language and theorem prover.

@@ -346,6 +346,8 @@ body.ns-on #news .news__text {
 
 body.ns-on #news .news__link { color: rgb(255, 247, 220); }
 
+body.ns-on #news .news__location { color: rgba(236, 224, 199, 0.66); }
+
 body.ns-on #news .news__badge {
   color: rgb(255, 247, 220);
   background: rgba(255, 240, 198, 0.1);
@@ -359,6 +361,7 @@ body.ns-on #news .news__item { border-bottom-color: rgba(255, 240, 198, 0.16); }
 #news .news__date,
 #news .news__text,
 #news .news__link,
+#news .news__location,
 #news .news__badge,
 #news .news__item {
   transition: color 0.8s ease 0.3s, background 0.8s ease 0.3s,
