@@ -1311,16 +1311,14 @@ body.dark-theme .talk-link:hover { background: rgba(0,153,173,.3); border-color:
   gap: var(--space-4);
 }
 
-.contact__item--location + .contact__item--location {
+.contact__item + .contact__item {
   border-left: 1px solid var(--border);
   padding-left: var(--space-8);
 }
 
-.contact__item--email { grid-column: 1 / -1; }
-
 @media (max-width: 640px) {
   .contact__grid { grid-template-columns: minmax(0, 1fr); }
-  .contact__item--location + .contact__item--location {
+  .contact__item + .contact__item {
     border-left: 0;
     border-top: 1px solid var(--border);
     padding-left: 0;

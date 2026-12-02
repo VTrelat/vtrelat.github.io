@@ -7,10 +7,6 @@
 #   url  (optional) — link to more detail
 # ──────────────────────────────────────────────────────────────────────────────
 
-- date: "2026-12-01"
-  text: "Invited talk at the BLaSST workshop."
-  location: "Mines Paris"
-
 - date: "2026-12-07"
   text: "On research in the age of AI: lessons from practice."
   location: "Inria Nancy (LORIA)"

@@ -8,7 +8,7 @@ baseurl: ""
 
 author:
   name: Vincent Trélat
-  email: vincent.trelat@inria.fr
+  email: vitrelat@mpi-sws.org
 
 # Build settings
 markdown: kramdown

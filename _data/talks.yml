@@ -8,6 +8,17 @@
 #     icon values: slides | external | video
 # ──────────────────────────────────────────────────────────────────────────────
 
+- title: "Loosening Types Across the Set–Type Boundary: Trustworthy Reasoning for the B Method"
+  venue: "BLaSST final workshop — Mines Paris, Paris, France, 2026"
+  tags: [workshop]
+  links:
+    - label: Event page
+      url: "https://merz.gitlabpages.inria.fr/blasst/resources/6-workshop/"
+      icon: external
+    - label: Slides
+      url: ./slides/blasst2026.pdf
+      icon: slides
+
 - title: "BARReL: a modern backend for Atelier B in Lean"
   venue: "AFADL 2026 — GdR SciLog, Lille, France, 2026"
   tags: [conference]
