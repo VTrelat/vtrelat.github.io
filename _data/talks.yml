@@ -8,6 +8,14 @@
 #     icon values: slides | external | video
 # ──────────────────────────────────────────────────────────────────────────────
 
+- title: "La recherche à l’ère de l’IA : leçons tirées de la pratique"
+  venue: "Inria (LORIA), Nancy, France, 7 December 2026"
+  tags: [seminar]
+  links:
+    - label: Slides
+      url: ./slides/loria2026.pdf
+      icon: slides
+
 - title: "Loosening Types Across the Set–Type Boundary: Trustworthy Reasoning for the B Method"
   venue: "BLaSST final workshop — Mines Paris, Paris, France, 2026"
   tags: [workshop]
